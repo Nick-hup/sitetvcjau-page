@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TVC Jaú - Modernizado</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('https://conteudo.solutudo.com.br/wp-content/uploads/2021/11/jau-cidade.jpg') center/cover fixed no-repeat;
+  color:#fff; line-height:1.6;
+}
+a { text-decoration:none; color:#0f0; }
+ul { list-style:none; }
+
+header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 50px; background:rgba(0,0,0,0.8);
+  position:sticky; top:0; z-index:100;
+}
+header h1 { font-size:28px; color:#0f0; }
+nav a { margin:0 15px; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#0f0; }
+.redes { display:flex; gap:15px; }
+.redes a { color:#fff; font-size:20px; transition:0.3s; }
+.redes a:hover { color:#0f0; }
+
+section {
+  background:rgba(0,0,0,0.75);
+  border-radius:12px;
+  margin:50px auto;
+  padding:50px 20px;
+  width:90%;
+  max-width:1200px;
+}
+
+.hero {
+  text-align:center; 
+  padding:100px 20px;
+  background:rgba(0,0,0,0.7);
+}
+.hero h2 { font-size:48px; margin-bottom:20px; color:#0f0; }
+.hero p { font-size:20px; max-width:800px; margin:auto; }
+
+.ao-vivo h2, .programacao h2, .noticias h2, .contato h2 {
+  border-bottom:2px solid #0f0; padding-bottom:10px; margin-bottom:30px; font-size:32px;
+}
+
+.card-programa {
+  background:rgba(17,17,17,0.9);
+  border-radius:12px; padding:20px; margin-bottom:20px; transition:0.3s;
+}
+.card-programa:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,255,0,0.2); }
+
+.noticia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.noticia-card {
+  background:rgba(17,17,17,0.9);
+  border-radius:12px; padding:10px; overflow:hidden;
+  display:flex; flex-direction:column; transition:0.3s;
+  cursor:pointer;
+}
+.noticia-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(0,255,0,0.2);
+}
+.noticia-card img {
+  width:100%; height:150px; object-fit:cover; border-radius:8px;
+  margin-bottom:10px;
+}
+.noticia-card h3 {
+  font-size:16px; color:#0f0; margin-bottom:5px;
+}
+.noticia-card p { color:#ccc; font-size:14px; flex:1; }
+
+.contato input, .contato textarea, .contato button {
+  width:100%; padding:12px; margin-bottom:10px; border-radius:8px; border:none;
+}
+.contato button { background:#0f0; color:#000; font-weight:bold; cursor:pointer; transition:0.3s; }
+.contato button:hover { background:#0c0; }
+
+footer {
+  background:rgba(0,0,0,0.8); text-align:center;
+  padding:25px 20px; margin-top:40px; font-size:14px;
+}
+
+@media(max-width:768px){
+  header { flex-direction:column; gap:15px; }
+  .ao-vivo video { width:100%; }
+  .noticia-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TVC Jaú</h1>
+  <nav>
+    <a href="#ao-vivo">Ao Vivo</a>
+    <a href="#programacao">Programação</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="redes">
+    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Bem-vindo à TVC Jaú</h2>
+  <p>Acompanhe nossa programação, notícias e novidades da cidade com a qualidade que você merece!</p>
+</section>
+
+<section class="ao-vivo" id="ao-vivo">
+  <h2>Transmissão Ao Vivo</h2>
+  <p>Assista nossa programação em tempo real diretamente do estúdio!</p>
+  <div id="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px; box-shadow:0 8px 20px rgba(0,255,0,0.2);">
+    <video id="live-video" controls autoplay style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;">
+      <source src="https://cdn.live.br1.jmvstream.com/w/LVW-10889/LVW10889_2WEZNQGi20/playlist.m3u8" type="application/x-mpegURL">
+      Seu navegador não suporta o elemento de vídeo.
+    </video>
+  </div>
+</section>
+
+<section class="programacao" id="programacao">
+  <h2>Programação</h2>
+  <div class="card-programa">
+    <h3>Jornal da Cidade</h3>
+    <p>Segunda a sexta - 19h00</p>
+    <p>Notícias locais e informações importantes para você.</p>
+  </div>
+  <div class="card-programa">
+    <h3>Show da Música</h3>
+    <p>Sábado - 20h00</p>
+    <p>Músicas e entretenimento com os melhores artistas da região.</p>
+  </div>
+</section>
+
+<section class="noticias" id="noticias">
+  <h2>Notícias do Mundo</h2>
+  <div id="feed-container" class="noticia-grid"></div>
+</section>
+
+<section class="contato" id="contato">
+  <h2>Contato</h2>
+  <p><strong>Endereço:</strong> Rua Antonia Rafa, 40 – Jd. Itamarati , Jaú – SP</p>
+  <p><strong>Telefone/ whatsapp:</strong> (14) 99757-4555</p>
+  <p><strong>Email:</strong> tvcjau@hotmail.com</p>
+
+ 
+<footer>
+  &copy; 2025 TVC Jaú - Todos os direitos reservados.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+// Player HLS
+var video = document.getElementById('live-video');
+if (Hls.isSupported()) {
+  var hls = new Hls();
+  hls.loadSource('https://cdn.live.br1.jmvstream.com/w/LVW-10889/LVW10889_2WEZNQGi20/playlist.m3u8');
+  hls.attachMedia(video);
+  hls.on(Hls.Events.MANIFEST_PARSED,function() { video.play(); });
+} else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+  video.src = 'https://cdn.live.br1.jmvstream.com/w/LVW-10889/LVW10889_2WEZNQGi20/playlist.m3u8';
+  video.addEventListener('canplay', function() { video.play(); });
+}
+
+// Feed de notícias via RSS com miniaturas
+async function loadFeed() {
+  const feedUrl = 'https://api.rss2json.com/v1/api.json?rss_url=https://www.bbc.com/portuguese/index.xml'; // Feed RSS
+  try {
+    const res = await fetch(feedUrl);
+    const data = await res.json();
+    const container = document.getElementById('feed-container');
+    container.innerHTML = '';
+
+    data.items.slice(0,6).forEach(item => {
+      const div = document.createElement('div');
+      div.classList.add('noticia-card');
+      div.innerHTML = `
+        <img src="${item.thumbnail ? item.thumbnail : 'https://via.placeholder.com/250x150?text=Sem+Imagem'}" alt="Imagem">
+        <h3><a href="${item.link}" target="_blank">${item.title}</a></h3>
+        <p>${item.description}</p>
+      `;
+      container.appendChild(div);
+    });
+  } catch(err) {
+    console.error('Erro ao carregar feed:', err);
+    document.getElementById('feed-container').innerHTML = '<p>Não foi possível carregar as notícias.</p>';
+  }
+}
+
+loadFeed();
+</script>
+
+</body>
+</html>
+
+
+
+
+
